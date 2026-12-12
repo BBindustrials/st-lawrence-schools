@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Utilities — layout helpers consumed by every page.
+   Keep this file tiny; add a utility only when 3+ components need it.
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Visually hidden but available to screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip-link — appears on keyboard focus only (PRD §10 accessibility) */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-green);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  z-index: var(--z-toast);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus { top: var(--space-4); color: var(--color-white); }
+
+/* Text alignment helpers */
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+
+/* Section vertical rhythm */
+.section {
+  padding-block: var(--section-y);
+}
+.section--soft { background-color: var(--color-soft); }
+
+/* Prevent horizontal overflow — PRD §6.3.2 hard requirement */
+body { overflow-x: clip; }
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  box-sizing: border-box; /* CRITICAL: Ensures padding doesn't add to width */
+}

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Components — Buttons, Cards, Section Headings, Reveal animations.
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+/* Sizes */
+.btn--md { padding: 0.65rem 1.35rem; font-size: 0.9375rem; }
+.btn--lg { padding: 0.85rem 1.75rem; font-size: 1.0625rem; }
+
+/* Variants */
+.btn--primary {
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+.btn--primary:hover {
+  background-color: var(--color-green-dark);
+  color: var(--color-white);
+}
+
+.btn--lemon {
+  background-color: var(--color-lemon);
+  color: var(--color-green-deep);
+}
+.btn--lemon:hover {
+  background-color: #a6d63c; /* slightly darker lemon for hover */
+  color: var(--color-green-deep);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-green);
+  border-color: var(--color-green);
+}
+.btn--ghost:hover {
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+
+/* Focus */
+.btn:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 3px;
+}
+
+/* ---------- Section Headings ---------- */
+.section-heading {
+  max-width: 720px;
+  margin-bottom: var(--space-7);
+}
+.section-heading--center {
+  text-align: center;
+  margin-inline: auto;
+}
+.section-heading__eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-green);
+  margin-bottom: var(--space-3);
+}
+.section-heading__title {
+  font-size: var(--fs-h2);
+  color: var(--color-green);
+  margin-bottom: var(--space-4);
+}
+.section-heading__subtitle {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+}
+
+/* Light modifier (used on dark green admission CTA) */
+.section-heading.is-light .section-heading__eyebrow { color: var(--color-lemon); }
+.section-heading.is-light .section-heading__title { color: var(--color-white); }
+.section-heading.is-light .section-heading__subtitle { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- Cards ---------- */
+.card {
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: transform var(--dur-med) var(--ease-out),
+              box-shadow var(--dur-med) var(--ease-out);
+}
+.card--default {
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+.card--soft {
+  background-color: var(--color-soft);
+  box-shadow: var(--shadow-sm);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- Reveal animations (PRD §8) ---------- */
+/* ---------- Reveal animations (PRD §8) ---------- */
+.reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: var(--dur-slow); /* This now reads 2500ms */
+  transition-timing-function: var(--ease-out); /* Smooth deceleration */
+  will-change: opacity, transform;
+}
+.reveal--up    { transform: translateY(24px); }
+.reveal--left  { transform: translateX(-24px); }
+.reveal--right { transform: translateX(24px); }
+.reveal--fade  { transform: none; }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Reduced motion override (safety net — hook already returns visible) */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Hard reset for the page margins / border strip ---------- */
+html, body, #root, main {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+
+/* ---------- SVG Section Dividers ---------- */
+.svg-divider {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.svg-divider svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+@media (min-width: 768px) {
+  .svg-divider svg { height: 120px; }
+}
+
+.svg-divider--top {
+  top: -1px; /* prevent 1px gap */
+  transform: rotate(180deg); /* Point the curve upwards */
+}
+
+.svg-divider--bottom {
+  bottom: -1px;
+}

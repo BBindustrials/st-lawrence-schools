@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Gallery Page Styles
+   ========================================================================== */
+
+/* --- Filters --- */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 2px solid var(--color-border);
+  color: var(--color-text-muted);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-green);
+  color: var(--color-green);
+}
+
+.filter-btn.is-active {
+  background: var(--color-green);
+  border-color: var(--color-green);
+  color: var(--color-white);
+}
+
+/* --- Masonry Grid --- */
+.gallery-grid {
+  column-count: 3;
+  column-gap: var(--space-5);
+}
+
+@media (max-width: 1024px) {
+  .gallery-grid { column-count: 2; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { column-count: 1; }
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.gallery-item__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 61, 31, 0.9) 0%, rgba(12, 61, 31, 0) 70%);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-5);
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item:hover .gallery-item__overlay {
+  opacity: 1;
+}
+
+.gallery-item__overlay span {
+  color: var(--color-lemon);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-1);
+}
+
+.gallery-item__overlay h3 {
+  color: var(--color-white);
+  font-size: var(--fs-h4);
+  margin: 0;
+  transform: translateY(10px);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.gallery-item:hover .gallery-item__overlay h3 {
+  transform: translateY(0);
+}
+
+/* --- Lightbox Modal --- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(12, 61, 31, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.lightbox__content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox__content img {
+  max-width: 100%;
+  max-height: 75vh; /* Leaves room for caption */
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.lightbox__caption {
+  text-align: center;
+  margin-top: var(--space-4);
+  color: var(--color-white);
+}
+
+.lightbox__caption h3 {
+  color: var(--color-lemon);
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-1);
+}
+
+.lightbox__caption p {
+  margin: 0;
+  font-size: var(--fs-small);
+  opacity: 0.8;
+}
+
+/* Lightbox Controls */
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+  z-index: 10000;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: var(--color-lemon);
+  color: var(--color-green-deep);
+  border-color: var(--color-lemon);
+}
+
+.lightbox__close {
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 48px;
+  height: 48px;
+}
+
+.lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+}
+
+.lightbox__nav--prev { left: var(--space-4); }
+.lightbox__nav--next { right: var(--space-4); }
+
+.lightbox__close svg { width: 24px; height: 24px; }
+.lightbox__nav svg { width: 32px; height: 32px; }
+
+@media (max-width: 768px) {
+  .lightbox__nav {
+    display: none; /* Use swipe on mobile instead of arrows */
+  }
+  .lightbox__close {
+    top: -50px; /* Move close button outside image area on mobile */
+  }
+}

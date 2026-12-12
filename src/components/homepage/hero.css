@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Hero Carousel (PRD §6.3)
+   ========================================================================== */
+
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: 100vh; 
+  height: 100dvh; 
+  background-color: var(--color-green-deep);
+  overflow: hidden;
+  outline: none; 
+}
+
+.hero-carousel:focus-visible {
+  outline: 3px solid var(--color-lemon);
+  outline-offset: -3px;
+}
+
+/* --- Slides --- */
+.hero-carousel__slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 800ms var(--ease-out), visibility 800ms var(--ease-out);
+  z-index: 1;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Background Image */
+.hero-slide__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1);
+  transition: transform 6s linear;
+}
+.hero-slide.is-active .hero-slide__bg {
+  transform: scale(1.05);
+}
+
+/* Overlay */
+.hero-slide__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35); 
+}
+
+/* --- Content --- */
+.hero-slide__content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: var(--space-6);
+}
+
+/* --- Animations --- */
+
+/* 1. Text starts ABOVE and slides DOWN */
+.hero-slide__eyebrow,
+.hero-slide__headline {
+  opacity: 0;
+  transform: translateY(-50px); 
+  transition-property: opacity, transform;
+  transition-duration: 1200ms; /* Slower, more elegant slide */
+  transition-timing-function: var(--ease-out);
+}
+
+/* 2. Sub-text & Buttons start BELOW and slide UP */
+.hero-slide__desc,
+.hero-slide__actions-wrapper {
+  opacity: 0;
+  transform: translateY(50px); 
+  transition-property: opacity, transform;
+  transition-duration: 1200ms; 
+  transition-timing-function: var(--ease-out);
+}
+
+/* 3. Active state resets to 0 */
+.hero-slide.is-active .hero-slide__eyebrow,
+.hero-slide.is-active .hero-slide__headline,
+.hero-slide.is-active .hero-slide__desc,
+.hero-slide.is-active .hero-slide__actions-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Staggered Delays 
+   Total animation time = 400ms (last delay) + 1200ms (duration) = 1.6s
+   This fits perfectly inside your 3-second window, leaving 1.4s of reading time. */
+.hero-slide__eyebrow { transition-delay: 100ms; }
+.hero-slide__headline { transition-delay: 200ms; }
+.hero-slide__desc { transition-delay: 300ms; }
+.hero-slide__actions-wrapper { transition-delay: 400ms; }
+
+/* --- Typography & Shadows --- */
+.hero-slide__eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: var(--space-4);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.5); 
+}
+
+.hero-slide__headline {
+  font-size: var(--fs-hero);
+  color: var(--color-white);
+  max-width: 900px;
+  margin-inline: auto;
+  margin-bottom: var(--space-5);
+  line-height: var(--lh-tight);
+  font-weight: 500;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9), 0 2px 4px rgba(0, 0, 0, 0.8); 
+}
+
+.hero-slide__desc {
+  font-size: var(--fs-lead);
+  color: var(--color-white);
+  max-width: 650px;
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+  line-height: var(--lh-relaxed);
+  font-weight: 400;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.9); 
+}
+
+.hero-slide__actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Ghost button modifier */
+.btn--on-dark.btn--ghost {
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+.btn--on-dark.btn--ghost:hover {
+  background-color: var(--color-white);
+  color: var(--color-green-deep);
+  border-color: var(--color-white);
+  text-shadow: none;
+}
+
+/* --- Controls --- */
+.hero-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+  backdrop-filter: blur(4px);
+}
+
+.hero-control:hover { background: var(--color-green); border-color: var(--color-green); }
+.hero-control svg { width: 24px; height: 24px; }
+.hero-control--prev { left: var(--space-4); }
+.hero-control--next { right: var(--space-4); }
+
+@media (max-width: 768px) { .hero-control { display: none; } }
+
+/* --- Pagination --- */
+.hero-pagination-container {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-pagination { display: flex; gap: var(--space-2); }
+
+.hero-pagination__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all var(--dur-fast) var(--ease-out);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.hero-pagination__dot:hover { background: rgba(255, 255, 255, 0.8); }
+.hero-pagination__dot.is-active { background: var(--color-lemon); transform: scale(1.2); }
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide, .hero-slide__bg, .hero-slide__eyebrow, .hero-slide__headline, .hero-slide__desc, .hero-slide__actions-wrapper {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important; 
+  }
+  .hero-slide:not(.is-active) { display: none; }
+  .hero-slide__bg { transform: none !important; }
+}

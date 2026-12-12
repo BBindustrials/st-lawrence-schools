@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Contact Page Styles
+   ========================================================================== */
+
+/* --- Contact Cards --- */
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 900px) {
+  .contact-cards { grid-template-columns: 1fr; }
+}
+
+.contact-card {
+  background: var(--color-white);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  border: 2px solid var(--color-border);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-lemon);
+}
+
+.contact-card__icon {
+  width: 56px;
+  height: 56px;
+  background-color: var(--color-lemon);
+  color: var(--color-green-deep);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+}
+
+.contact-card__icon svg { width: 28px; height: 28px; }
+
+.contact-card h3 {
+  color: var(--color-green);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-h4);
+}
+
+.contact-card p {
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: var(--lh-relaxed);
+}
+
+.contact-card a {
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast);
+}
+
+.contact-card a:hover {
+  color: var(--color-green);
+}
+
+/* --- Contact Layout (Form & Side) --- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}
+
+/* --- Contact Form --- */
+.contact-form-wrapper {
+  background: var(--color-white);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.contact-form-header {
+  margin-bottom: var(--space-6);
+}
+
+.contact-form-header h2 {
+  color: var(--color-green);
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-2);
+}
+
+.contact-form-header p {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-form .cta-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .contact-form .cta-form__row { grid-template-columns: 1fr; }
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  background-color: var(--color-soft);
+  transition: border-color var(--dur-fast);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-green);
+}
+
+.contact-form input:disabled,
+.contact-form textarea:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* --- Social Box --- */
+.contact-social-box {
+  background: var(--color-white);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-6);
+}
+
+.contact-social-box h3 {
+  color: var(--color-green);
+  margin-bottom: var(--space-3);
+}
+
+.contact-social-box p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  margin-bottom: var(--space-5);
+}
+
+.contact-social-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-soft);
+  color: var(--color-green);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  text-decoration: none;
+  transition: all var(--dur-fast);
+}
+
+.social-pill:hover {
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+
+/* --- Map Placeholder --- */
+.map-placeholder {
+  background-color: var(--color-soft);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.map-placeholder__content svg {
+  width: 40px;
+  height: 40px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.map-placeholder__content p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  margin: 0;
+}

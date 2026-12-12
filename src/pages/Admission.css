@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Admission Page Styles
+   ========================================================================== */
+
+/* --- Process Steps --- */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 900px) {
+  .process-steps { grid-template-columns: 1fr; }
+}
+
+.process-step {
+  text-align: center;
+  padding: var(--space-6);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border); /* Visible border */
+  box-shadow: var(--shadow-md);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-lemon);
+}
+
+.process-step__number {
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-lemon);
+  color: var(--color-green-deep);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0 auto var(--space-4);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.process-step h3 {
+  color: var(--color-green);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-h4);
+}
+
+.process-step p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+
+/* --- Smaller Background SVGs --- */
+.bg-decor { 
+  position: absolute; 
+  z-index: 1; 
+  pointer-events: none; 
+}
+.bg-decor-1 { top: 10%; left: 5%; width: 150px; height: 150px; transform: rotate(-15deg); }
+.bg-decor-2 { bottom: 10%; right: 5%; width: 180px; height: 180px; transform: rotate(20deg); }
+.bg-decor-3 { top: 15%; right: 10%; width: 120px; height: 120px; transform: rotate(45deg); }
+.bg-decor-4 { bottom: 15%; left: 10%; width: 140px; height: 140px; transform: rotate(-30deg); }
+
+/* --- Requirements Grid --- */
+.requirements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 1024px) {
+  .requirements-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .requirements-grid { grid-template-columns: 1fr; }
+}
+
+.req-card {
+  background: var(--color-white);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  height: 100%;
+}
+
+.req-card__icon {
+  width: 56px;
+  height: 56px;
+  background-color: var(--color-soft);
+  color: var(--color-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+}
+.req-card__icon svg { width: 28px; height: 28px; }
+
+.req-card h3 {
+  color: var(--color-green);
+  font-size: var(--fs-h4);
+  margin-bottom: var(--space-2);
+}
+
+.req-card p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  margin: 0;
+}
+
+/* --- FAQ Accordion --- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.faq-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-fast);
+}
+
+.faq-item:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-5);
+  background: none;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  color: var(--color-green);
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--dur-fast) var(--ease-out);
+  color: var(--color-green);
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-med) var(--ease-out);
+}
+
+.faq-item.is-open .faq-answer {
+  max-height: 200px; 
+}
+
+.faq-answer p {
+  padding: 0 var(--space-5) var(--space-5);
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: var(--lh-relaxed);
+}
